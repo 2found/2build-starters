@@ -95,7 +95,12 @@ def live_next(project):
         assert status == 200 and project.name in body, "home page did not render the project"
         status, body = page(port, "/missing")
         assert status == 404 and "Page not found" in body, "unknown route did not render the 404 page"
-        print("PASS local generated web: home page, 404 page", flush=True)
+        assert 'rel="canonical"' in page(port, "/")[1], "home page has no canonical link"
+        status, body = page(port, "/robots.txt")
+        assert status == 200 and "Disallow: /" in body, "a build without SITE_URL must ask not to be indexed"
+        status, body = page(port, "/sitemap.xml")
+        assert status == 200 and "<loc>" in body, "sitemap did not list the home page"
+        print("PASS local generated web: home page, 404 page, canonical, robots, sitemap", flush=True)
     serve(project, ["pnpm", "start"], "/", probe)
 
 

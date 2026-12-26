@@ -117,8 +117,22 @@ User-facing search is fuzzy and served by an API index; never `.includes()` over
 client-side list of unbounded size. Lists render pages from the API (cursor or
 page params in the URL) instead of fetching everything and slicing.
 
+## Search engines and sharing
+
+`lib/site.ts` owns what can be found: `publicPaths` feeds `app/sitemap.ts`, and
+`SITE_URL` feeds canonical links, share metadata and `app/robots.ts`. It is read
+at build time. A build whose `SITE_URL` is not `https://` asks search engines to
+stay out, so set it in the production build.
+
+- A new public page exports its own `metadata` (`title`, `description`) and adds its
+  path to `publicPaths`. Its words are in the server-rendered HTML.
+- A page that was already public somewhere else (a market-test page) keeps its path,
+  title and description; the old address redirects here.
+- Account, admin and other private pages set `robots: { index: false }` and stay
+  out of `publicPaths`.
+
 ## Configuration
 
-`lib/env.ts` is the single Zod schema for server env (`API_URL`). Anything exposed
+`lib/env.ts` is the single Zod schema for server env (`API_URL`, `SITE_URL`). Anything exposed
 to the browser must be `NEXT_PUBLIC_*`, is public by definition, and is added to the
 schema and `.env.example`. Never put a secret in a `NEXT_PUBLIC_*` variable.

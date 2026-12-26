@@ -31,6 +31,9 @@ matching guide in `node_modules/next/dist/docs/` for the installed version.
   rendered here.
 - **Search is fuzzy and index-backed in the API**; never filter an unbounded list
   in the browser.
+- **Public pages are findable.** Each has its own title and description and its
+  path in `lib/site.ts` — see
+  [Search engines and sharing](docs/ARCHITECT-WEB.md#search-engines-and-sharing).
 - **Credentials:** never commit `.env*` files or secrets; only `.env.example`
   placeholders. Nothing secret goes in `NEXT_PUBLIC_*`.
 - **pnpm only** for this app; keep `pnpm-lock.yaml` committed and in sync.
@@ -62,7 +65,8 @@ UI changes are then checked in a real browser on the local target with
 ## Deploy and release
 
 N/A until the product picks a target: there is no deploy runbook, hosting config
-or release profile yet. When one is added, write the runbook (environments,
+or release profile yet. The production build needs `SITE_URL` (the public `https://`
+address), or the site asks search engines to stay out. When a target is added, write the runbook (environments,
 command + cwd, rollback, any CDN cache rules) and a `RELEASE.md` profile, then
 link both here.
 

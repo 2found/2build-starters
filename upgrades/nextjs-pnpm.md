@@ -1,5 +1,17 @@
 # nextjs-pnpm upgrade guide
 
+## 0.4.0 — template revision 3
+
+Search engines and sharing. Add `lib/site.ts`, `app/sitemap.ts`, `app/robots.ts` and
+`lib/__tests__/site.test.ts`; add `SITE_URL` to `lib/env.ts` and `.env.example`; in
+`app/layout.tsx` add `metadataBase`, the title template, `alternates.canonical` and
+`openGraph`; copy the **Search engines and sharing** section into
+`docs/ARCHITECT-WEB.md`. List the project's own public pages in `publicPaths`. A project
+that already has a sitemap, robots or canonical links keeps its own.
+
+Set `SITE_URL` to the public `https://` address in the production build **before**
+deploying this: without it `robots.txt` asks search engines to stay out.
+
 ## 0.3.0 — template revision 2
 
 Docs only. `docs/ARCHITECT-WEB.md` gains a **Client speed** section (client-side

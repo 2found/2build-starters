@@ -3,7 +3,7 @@
 Start a project your coding agent can run, change and verify. Each starter combines
 a runnable stack with architecture guidance, checks, local QA and a 2build harness.
 
-**Stable release:** `0.2.0`. Requires `bbs` 1.118.0+ (1.95.0+ for `0.1.0`), plus
+**Stable release:** `0.4.0`. Requires `bbs` 1.118.0+ (1.95.0+ for `0.1.0`), plus
 Bun 1.3.14+ for `hono-bun` or Node.js 22+ and pnpm 10+ for `nextjs-pnpm`.
 Bootstrap downloads a published release and verifies the generated project.
 

@@ -1,10 +1,15 @@
 import type { Metadata } from 'next'
 import { Providers } from '@/modules/app/providers'
+import { siteUrl } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: '__PROJECT_NAME__',
+  metadataBase: siteUrl(),
+  title: { default: '__PROJECT_NAME__', template: '%s | __PROJECT_NAME__' },
   description: '__PROJECT_NAME__ web app',
+  // './' resolves to each page's own address.
+  alternates: { canonical: './' },
+  openGraph: { type: 'website', siteName: '__PROJECT_NAME__', url: './' },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

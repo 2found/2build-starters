@@ -11,6 +11,7 @@ pnpm dev
 
 The app defaults to http://localhost:3100. `API_URL` points `apiFetch` at a backend
 (default `http://localhost:3000`); copy `.env.example` to `.env.local` to change it.
+`SITE_URL` is the public address; set it when building for production.
 
 ```bash
 pnpm run lint
