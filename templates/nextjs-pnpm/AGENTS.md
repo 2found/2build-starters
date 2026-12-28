@@ -1,7 +1,7 @@
 # AGENTS.md
 
 **__PROJECT_NAME__** — Next.js web app (App Router, React, Tailwind v4, TanStack
-Query), Node.js + pnpm. One deployable service at the repo root:
+Query, 2ui components), Node.js + pnpm. One deployable service at the repo root:
 
 - **web** — `app/`, `modules/`, `lib/` — [docs/ARCHITECT-WEB.md](docs/ARCHITECT-WEB.md):
   read before adding a route, module, data fetch, cache or global state.
@@ -16,9 +16,10 @@ matching guide in `node_modules/next/dist/docs/` for the installed version.
 - **Route folders mirror the URL.** `app/` files stay thin; feature code lives in
   `modules/<route>/` — see
   [Module Layout Convention](docs/ARCHITECT-WEB.md#module-layout-convention).
-- **Tokens only.** Colors, radii and fonts are defined once in `app/globals.css`;
-  reuse `modules/shared/ui/` before building a component. Never hardcode a hex,
-  radius or font.
+- **2ui first, tokens only.** Components come from `@tofound/ui`: read
+  `node_modules/@tofound/ui/UI_GUIDE.md` (it matches the installed version) before
+  using or building one. Colors, radii and fonts are defined once in
+  `app/globals.css`. Never hardcode a hex, radius or font.
 - **Cacheable pages are viewer-independent.** A server component that may be
   cached never reads `cookies()`, `headers()` or forwarded auth; viewer state is
   a client island — see

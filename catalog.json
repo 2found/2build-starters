@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source": "2found/2build-starters",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "min_cli_version": "1.118.0",
   "templates": {
     "hono-bun": {
@@ -39,8 +39,8 @@
     },
     "nextjs-pnpm": {
       "path": "templates/nextjs-pnpm",
-      "revision": 3,
-      "summary": "Next.js App Router web app scaffolded by create-next-app@latest at bootstrap, with docs/ARCHITECT-WEB.md, DESIGN.md tokens, TanStack Query load-limit defaults, apiFetch, sitemap/robots/canonical from SITE_URL and a verified 2build harness.",
+      "revision": 4,
+      "summary": "Next.js App Router web app scaffolded by create-next-app@latest at bootstrap, with 2ui (@tofound/ui) components and tokens, a sample list and record panel, docs/ARCHITECT-WEB.md, DESIGN.md, TanStack Query load-limit defaults, apiFetch, sitemap/robots/canonical from SITE_URL and a verified 2build harness.",
       "upgrade": "upgrades/nextjs-pnpm.md",
       "scaffold": [
         [
@@ -63,7 +63,10 @@
           "pnpm",
           "add",
           "@tanstack/react-query",
-          "zod"
+          "zod",
+          "@tofound/ui@^0.14.0",
+          "tw-animate-css",
+          "lucide-react"
         ],
         [
           "pnpm",

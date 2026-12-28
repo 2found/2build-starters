@@ -46,7 +46,10 @@ never Lohi-specific paths, products or numbers.
 - **Docs describe what the code does.** A rule in a template doc needs code that
   follows it (e.g. `lib/query/client.ts` defaults, `errorResponse`) or is
   explicitly framed as "when you add X". No dangling links, no invented deploy
-  targets: the starters have no database, auth, UI kit or deploy dependency.
+  targets: the starters have no database, auth or deploy dependency.
+- **UI kit.** `nextjs-pnpm` builds on 2ui (`@tofound/ui`, public on npm). Its
+  `globals.css` defines the token names 2ui reads; component rules stay in the
+  package's own `UI_GUIDE.md`, so `DESIGN.md` links to it and never copies it.
 - **Revisions.** Increment a template's `revision` whenever its files, its
   `scaffold`/`verify` arrays or the `common/` files it consumes change; leave
   unaffected templates alone so their projects get no notice. Add the matching
@@ -54,7 +57,9 @@ never Lohi-specific paths, products or numbers.
   local changes.
 - **Dependencies.** Vendored templates bump versions only with a regenerated,
   committed lockfile (`bun.lock`). Scaffolded templates resolve `@latest` at
-  bootstrap and the generated lockfile records what was used.
+  bootstrap and the generated lockfile records what was used. The exception is
+  `@tofound/ui`: before 1.0 a minor may break, so the catalog names the range the
+  overlay was verified with.
 - **CLI capability gates the catalog.** A catalog using a new generator feature
   (e.g. `scaffold`, CLI 1.118.0+) raises `min_cli_version`; publish that 2build
   release first.

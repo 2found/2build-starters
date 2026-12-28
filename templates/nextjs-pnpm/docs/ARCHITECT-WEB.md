@@ -1,6 +1,7 @@
 # Frontend Architecture — __PROJECT_NAME__
 
-Next.js App Router, React, Tailwind v4, TanStack Query, Zod; Node.js + pnpm.
+Next.js App Router, React, Tailwind v4, 2ui (`@tofound/ui`), TanStack Query, Zod;
+Node.js + pnpm.
 Framework files (`next.config.ts`, `tsconfig.json`, `eslint.config.mjs`) come from
 `create-next-app`; tokens live in `app/globals.css` (read [DESIGN.md](../DESIGN.md)
 first).
@@ -11,8 +12,10 @@ first).
 handlers — each a thin re-export or a few lines of composition. Feature code lives
 in `modules/`:
 
-- `modules/shared/` — primitives used across features (`shared/ui/` components).
-- `modules/app/` — global providers and app-wide state.
+- `modules/shared/` — what several features share; `shared/ui/` only for components
+  2ui does not have. Create it when the first one appears.
+- `modules/app/` — global providers and app-wide state: the query client, the router
+  link for 2ui, the panel stack (`workspace.tsx`) and the theme script.
 - `modules/<route>/` — **route folders mirror URL segments exactly**, each owning a
   `page.tsx` section component exported via `index.ts`, with `models/`, `hooks/`,
   `lib/{utils,api}/` and `components/` beside it.

@@ -53,11 +53,12 @@ runs the same checks; and the `## 2build` agent pointers.
   request IDs, logging, consistent errors; health/readiness routes; tests and CI.
   Architecture in `docs/ARCHITECTURE-API.md`. No database, auth, UI or external
   service is required.
-- **`nextjs-pnpm`** — Next.js App Router, React, Tailwind v4, TanStack Query and
-  Zod. Bootstrap runs `create-next-app@latest`, then overlays the harness, a
+- **`nextjs-pnpm`** — Next.js App Router, React, Tailwind v4, 2ui (`@tofound/ui`),
+  TanStack Query and Zod. Bootstrap runs `create-next-app@latest`, then overlays the harness, a
   module-per-route app shell, design tokens (`DESIGN.md`), `apiFetch` for the API
   error envelope and TanStack Query load-limit defaults, with Vitest tests.
-  Architecture in `docs/ARCHITECT-WEB.md`. Needs registry access at bootstrap.
+  `/sample` is a list and record panel to copy from. Architecture in
+  `docs/ARCHITECT-WEB.md`. Needs registry access at bootstrap.
 
 `common/` owns the stack-neutral harness files. `templates/` owns stack files and
 each project's `AGENTS.md`. `catalog.json` owns the release version, template

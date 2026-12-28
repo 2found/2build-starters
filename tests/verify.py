@@ -100,7 +100,10 @@ def live_next(project):
         assert status == 200 and "Disallow: /" in body, "a build without SITE_URL must ask not to be indexed"
         status, body = page(port, "/sitemap.xml")
         assert status == 200 and "<loc>" in body, "sitemap did not list the home page"
-        print("PASS local generated web: home page, 404 page, canonical, robots, sitemap", flush=True)
+        assert "/sample" not in body, "the sample screen must stay out of the sitemap"
+        status, body = page(port, "/sample")
+        assert status == 200 and "Members" in body and "noindex" in body, "sample screen did not render or can be indexed"
+        print("PASS local generated web: home page, 404 page, canonical, robots, sitemap, sample screen", flush=True)
     serve(project, ["pnpm", "start"], "/", probe)
 
 

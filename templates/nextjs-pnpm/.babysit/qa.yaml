@@ -5,6 +5,8 @@ check: pnpm run lint && pnpm run typecheck && pnpm test && pnpm run build
 flows: >
   / renders the home page with no console errors in light and dark mode;
   an unknown path such as /missing returns 404 with the not-found page;
+  /sample opens a member in a panel, edits a fact in place, and asks before closing with unsaved input;
+  /sample?state=empty and /sample?state=error show the empty state and an error with a retry;
   the layout has no horizontal scroll at 360px width.
 services:
   web:

@@ -9,7 +9,9 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The app defaults to http://localhost:3100. `API_URL` points `apiFetch` at a backend
+The app defaults to http://localhost:3100. `/sample` is a screen to copy from: a list,
+a record in a panel, and their loading, empty and error states; delete it when the
+product has a screen of its own. `API_URL` points `apiFetch` at a backend
 (default `http://localhost:3000`); copy `.env.example` to `.env.local` to change it.
 `SITE_URL` is the public address; set it when building for production.
 

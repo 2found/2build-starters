@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Providers } from '@/modules/app/providers'
+import { ThemeScript } from '@/modules/app/theme-script'
 import { siteUrl } from '@/lib/site'
 import './globals.css'
 
@@ -14,7 +15,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
+    // ThemeScript adds the `dark` class before React hydrates.
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body className="flex min-h-full flex-col">
         <Providers>{children}</Providers>
       </body>
