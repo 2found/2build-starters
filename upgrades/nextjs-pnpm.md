@@ -1,5 +1,13 @@
 # nextjs-pnpm upgrade guide
 
+## Unreleased — template revision 5
+
+New projects start on 2ui 0.15.2. An existing one runs `pnpm add @tofound/ui@^0.15.2`;
+the starter's own files do not change. A `Select` menu now opens in the browser's top
+layer, so remove any position class (`right-0`, `bottom-full`) from its
+`popupClassName`; without Tailwind, also reset the browser's centring with
+`[popover] { inset: auto; margin: 0 }`.
+
 ## 0.5.0 — template revision 4
 
 The app shell is built on 2ui. **Optional for an existing project:** one with its own

@@ -39,7 +39,7 @@
     },
     "nextjs-pnpm": {
       "path": "templates/nextjs-pnpm",
-      "revision": 4,
+      "revision": 5,
       "summary": "Next.js App Router web app scaffolded by create-next-app@latest at bootstrap, with 2ui (@tofound/ui) components and tokens, a sample list and record panel, docs/ARCHITECT-WEB.md, DESIGN.md, TanStack Query load-limit defaults, apiFetch, sitemap/robots/canonical from SITE_URL and a verified 2build harness.",
       "upgrade": "upgrades/nextjs-pnpm.md",
       "scaffold": [
@@ -64,7 +64,7 @@
           "add",
           "@tanstack/react-query",
           "zod",
-          "@tofound/ui@^0.14.0",
+          "@tofound/ui@^0.15.2",
           "tw-animate-css",
           "lucide-react"
         ],
