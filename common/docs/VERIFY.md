@@ -8,7 +8,7 @@ same list. Then prove the change on the local target declared in
   start the local API and probe one successful and one rejected request (bad
   input, unknown route or missing resource), checking the error envelope and
   request ID.
-- **UI change:** drive the local page with `/bbs:browse` (or `/bbs:qa` for a full
+- **UI change:** drive the local page with `/bbs:browser-use` (or `/bbs:qa` for a full
   loop): the changed flow, plus an empty, error or not-found state, and the
   console. Close the browser with the tool's own close when done.
 

@@ -14,4 +14,4 @@ services:
     runtime: pnpm
     dev: pnpm dev
     check: pnpm run lint && pnpm run typecheck && pnpm test && pnpm run build
-notes: Web target; verify with /bbs:browse. No login exists yet. Rules in AGENTS.md; architecture in docs/ARCHITECT-WEB.md; visuals in DESIGN.md.
+notes: Web target; verify with /bbs:browser-use. No login exists yet. Rules in AGENTS.md; architecture in docs/ARCHITECT-WEB.md; visuals in DESIGN.md.
